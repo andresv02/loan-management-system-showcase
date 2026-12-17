@@ -58,7 +58,7 @@ export function Navigation({ pendingCount = 0, userRole = 'admin' }: NavigationP
             Micro-Préstamos
           </span>
           <span className="font-bold text-xl text-slate-800 sm:hidden">
-            CN
+            MP
           </span>
         </Link>
 
