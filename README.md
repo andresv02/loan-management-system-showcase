@@ -5,21 +5,42 @@
 A full-stack Next.js application for managing micro-loans, built with PostgreSQL, Drizzle ORM, and shadcn/ui.
 
 
+## Screenshots — synthetic demo data
+
+All names, amounts and IDs in these screenshots are made-up test data.
+
+**Loan application inbox**
+
+![Loan application inbox](docs/screenshots/solicitudes.png)
+
+**Approval modal — duration, rate, next payment**
+
+![Approval modal](docs/screenshots/approval-modal.png)
+
+**Loan with the generated French amortization schedule**
+
+![Amortization schedule](docs/screenshots/amortization.png)
+
+**Dashboard**
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+
 ## Context
 
 Built for a small micro-lender in Panama making loans of up to USD 1,000. The whole loan lifecycle previously lived in six spreadsheet tabs. This application replaced that workflow:
 
 **Tally form → webhook → loan application inbox → approve/reject → French amortization schedule → payments (fortnights) → projections**
 
-The operator can change duration (1–12 months) and interest at approval, sees the amortization table and margin before confirming, records or reverts payments, and exports loans to CSV. A quoting tool lets the operator simulate an offer before approving.
+At approval the operator can change duration (1–12 months) and interest, sees the resulting biweekly payment and total interest, records or reverts payments, and exports loans to CSV. A Cotizador lets the operator simulate a loan and export its amortization table to PDF without saving anything.
 
 
 ## How I approached it
 
 1. **Mapped the real process first.** Applications arrived through a Tally form; an operator copied the data into six spreadsheets, checked it, approved or rejected it by hand, and built the payment schedule by hand.
 2. **Chose one source of truth.** Instead of another spreadsheet, the application became the place where a request, its review, the loan, its schedule and its payments live together, linked by foreign keys.
-3. **Automated the handoff, not the judgement.** Tally posts the application to a webhook, so nobody retypes it. The operator still decides — but now from an approval modal that shows the French amortization schedule and the margin before committing.
-4. **Built for how the business actually lends.** Payments are fortnightly (15th and last day of the month). Duration can be set from 1–12 months at approval, independent of what the client requested, and interest can be set as a total or as a rate. The quoting tool lets the operator compare an offer before it exists.
+3. **Automated the handoff, not the judgement.** Tally posts the application to a webhook, so nobody retypes it. The operator still decides — but now from an approval modal that calculates the biweekly payment, total interest and next payment date before committing.
+4. **Built for how the business actually lends.** Payments are fortnightly (15th and last day of the month). Duration can be set from 1–12 months at approval, independent of what the client requested, and interest can be set as a total or as a rate. The Cotizador lets the operator simulate and export an offer before it exists.
 5. **Left a clean audit trail.** Payments update balance and schedule state; a reversal is an explicit admin action instead of an overwritten cell.
 
 **Before:** six spreadsheet tabs, manual re-entry from the form, a hand-built schedule.  
