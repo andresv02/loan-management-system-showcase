@@ -11,11 +11,8 @@ import type { UserRole } from '@/lib/permissions';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Créditos Nacionales',
+  title: 'Micro-Préstamos',
   description: 'Sistema de gestión de micropréstamos',
-  icons: {
-    icon: '/logo.png',
-  },
 };
 
 export default async function RootLayout({

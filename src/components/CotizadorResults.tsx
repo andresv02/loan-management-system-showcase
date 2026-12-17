@@ -45,7 +45,7 @@ export function CotizadorResults({ resultado }: CotizadorResultsProps) {
       
       // Company info
       doc.setFontSize(11);
-      doc.text('Creditos Nacionales', 105, 28, { align: 'center' });
+      doc.text('Micro-Préstamos', 105, 28, { align: 'center' });
       doc.text(`Fecha: ${new Date().toLocaleDateString('es-PA')}`, 105, 34, { align: 'center' });
       
       // Summary section

@@ -13,6 +13,18 @@ Built for a small micro-lender in Panama making loans of up to USD 1,000. The wh
 
 The operator can change duration (1–12 months) and interest at approval, sees the amortization table and margin before confirming, records or reverts payments, and exports loans to CSV. A quoting tool lets the operator simulate an offer before approving.
 
+
+## How I approached it
+
+1. **Mapped the real process first.** Applications arrived through a Tally form; an operator copied the data into six spreadsheets, checked it, approved or rejected it by hand, and built the payment schedule by hand.
+2. **Chose one source of truth.** Instead of another spreadsheet, the application became the place where a request, its review, the loan, its schedule and its payments live together, linked by foreign keys.
+3. **Automated the handoff, not the judgement.** Tally posts the application to a webhook, so nobody retypes it. The operator still decides — but now from an approval modal that shows the French amortization schedule and the margin before committing.
+4. **Built for how the business actually lends.** Payments are fortnightly (15th and last day of the month). Duration can be set from 1–12 months at approval, independent of what the client requested, and interest can be set as a total or as a rate. The quoting tool lets the operator compare an offer before it exists.
+5. **Left a clean audit trail.** Payments update balance and schedule state; a reversal is an explicit admin action instead of an overwritten cell.
+
+**Before:** six spreadsheet tabs, manual re-entry from the form, a hand-built schedule.  
+**After:** Tally → application inbox → approve/reject → schedule → payments → projections, in one application.
+
 ## Features
 
 ### Core Functionality

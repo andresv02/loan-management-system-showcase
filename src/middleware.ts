@@ -11,7 +11,6 @@ const IGNORED_PATHS = [
   '/_next',
   '/api/webhook',
   '/favicon.ico',
-  '/logo.png',
   '/uploads',
 ];
 
@@ -92,5 +91,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|logo.png).*)'],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
 };

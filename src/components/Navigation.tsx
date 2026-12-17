@@ -54,14 +54,8 @@ export function Navigation({ pendingCount = 0, userRole = 'admin' }: NavigationP
     <nav className="border-b border-gray-200 bg-white shadow-sm sticky top-0 z-50">
       <div className="container flex h-16 items-center justify-between px-4 mx-auto">
         <Link href="/" className="flex items-center space-x-3 group">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo.png"
-            alt="Logo de Créditos Nacionales"
-            className="w-8 h-8 object-contain rounded-lg shadow-sm group-hover:shadow-md transition-all duration-300"
-          />
           <span className="font-bold text-xl text-slate-800 hidden sm:inline-block">
-            Créditos Nacionales
+            Micro-Préstamos
           </span>
           <span className="font-bold text-xl text-slate-800 sm:hidden">
             CN
